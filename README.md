@@ -1,16 +1,11 @@
-## Hi there 👋
-
-<!--
-**laczek123/laczek123** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+git checkout fix/add-docs
+mkdir docs
+# Przenieś pliki; dopasuj listę do własnej zawartości repo
+for f in _config.yml index.md index.html assets _layouts _includes images css js; do
+  if [ -e "$f" ]; then
+    git mv "$f" docs/
+  fi
+done
+git add docs/
+git commit -m "Move site files to docs for GitHub Pages build"
+git push
